@@ -1,6 +1,6 @@
 # A357508 priority addendum
 
-This addendum to [the main audit](../../NOVELTY_AUDIT.md) checks primary sources from before 1984. Morita's 1975 paper supplies the Taylor expansion from which Bala's full prime-power family follows, with elementary valuation arguments. No earlier explicit proof of the named \(m=2,k=1\) case or earlier machine-checked proof was located. The 1952 Jacobsthal proceedings remain the most important incompletely inspected source.
+This addendum to [the main audit](../NOVELTY_AUDIT.md) checks primary sources from before 1984. Morita's 1975 paper supplies the Taylor expansion from which Bala's full prime-power family follows, with elementary valuation arguments. No earlier explicit proof of the named \(m=2,k=1\) case or earlier machine-checked proof was located. The 1952 Jacobsthal proceedings remain the most important incompletely inspected source.
 
 ## Morita's 1975 expansion implies the full family
 

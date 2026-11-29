@@ -1,32 +1,33 @@
 # Bala’s generalized binomial supercongruence
 
-This repository formalizes Peter Bala’s complete prime-power conjecture from OEIS A357508. Set
+For integer \(m\), positive \(k\), and nonnegative \(n\), put
 \[
-u_{m,k}(n)=\binom{(m+2)n}{(k+1)n}
- -\binom{m}{k}\binom{(m+2)n}{n}.
+u_{m,k}(n)=\binom{(m+2)n}{(k+1)n}-\binom{m}{k}\binom{(m+2)n}{n}.
 \]
-For every \(m\in\mathbb Z\), \(k\in\mathbb Z_{>0}\), prime \(p\ge5\), and \(r\ge2\), the formalization proves
+For every prime \(p\ge5\) and integer \(r\ge2\), Lean proves
 \[
 u_{m,k}(p^r)\equiv u_{m,k}(p^{r-1})\pmod{p^{3r+3}}.
 \]
-The signed binomial coefficient uses the falling-product convention. The proof covers the whole parameter domain, including \(p=5,r=2\). The accepted LeftToSolve proof concerns \(m=2,k=1\). [Original conjecture](https://oeis.org/A357508) · [Accepted specialization](https://github.com/lefttosolve2/open-math-agents/pull/55834)
+If the upper index is negative, \(\binom{a}{b}=(-1)^b\binom{b-a-1}{b}\).
+The same proof gives a uniform correction for all signed binomial indices when passing between adjacent prime-power scales. Its polynomial factor is \(AB(A-B)\), and a binomial identity cancels that correction between the two terms in Bala’s sequence. The prime and exponent bounds include \(p=5, r=2\). [OEIS A357508](https://oeis.org/A357508) · [Mathematical proof](MATHEMATICAL_PROOF.md)
 
-## Reproduce
+## Lean verification
 
-With Elan and Git installed, run the following at the repository root. The included Lean toolchain and Lake manifest pin the dependencies.
+Install Elan and Git, then run this from the project root.
 
 ```sh
 lake exe cache get
-(cd general && shasum -a 256 -c SHA256SUMS)
-lake env lean general/BalaSupercongruence.lean
-python3 general/domain/check_signed.py
-python3 general/review/adversarial_check.py
+./verify.sh
 ```
 
-A successful Lean run lists only `propext`, `Classical.choice`, and `Quot.sound` for the uniform expansion, main result, and specialization identity. The file is byte-identical to the source rebuilt during the independent audit. To check the independently transcribed statement, concatenate the proof and `general/review/ExactStatement.lean` into a scratch Lean file and run the same command on it. The existing Formal Conjectures environment can also run `general/verify.sh`. [Lean proof](general/BalaSupercongruence.lean) · [Verification record](general/STATUS.md) · [Independent review](general/review/ADVERSARIAL_REVIEW.md)
+The project pins Lean 4.36.0 and Mathlib’s matching canonical commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. `Challenge.lean` imports only Mathlib, defines the signed sequence and its cubic correction explicitly, and gives the three statements checked by Comparator. Lean emits three expected `sorry` warnings for these statement stubs. `Solution.lean` has no stubs. Each of the three proof declarations uses only `propext`, `Classical.choice`, and `Quot.sound`.
 
-## Attribution and prior work
+On Linux with Bubblewrap installed, run `PATH="$(lean --print-prefix)/bin:$PATH" lake comparator` to compare the Challenge and Solution and replay the exported proof in Lean and NanoDa. Palomar’s verifier performs its own isolated builds and adds a con-ron replay. [Comparator configuration](comparator.json) · [Port verification record](VERIFICATION.md) · [Palomar verification policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-Peter Bala posed the conjecture. The result follows from Yasuo Morita’s 1975 log-gamma expansion and from Alain Robert and Maxime Zuber’s 1995 binomial-quotient expansion. The 2026 quotient lemma by GitHub contributor `rbajaj5` also implies it. The audit gives the reductions and discusses Schikhof, Granville, Jacobsthal–Kazandzidis, Sun–Wan, Helou–Terjanian, and Aidagulov–Alekseyev. The contribution of this repository is the exact full-domain Lean proof and its elementary finite-ring argument. [Complete mathematical proof](general/math/GENERAL_PROOF.md) · [Priority and citation audit](NOVELTY_AUDIT.md)
+The Lean 4.33.1 release remains pinned at commit `99ff2f4de79a9ebe9fa315fc612185d463c07b37`. The port adds module visibility and exports the bodies of the three definitions duplicated in the Challenge. `audit/PORT.diff` gives the complete change to the proof source. [Prior release](https://github.com/Govindest/bala-supercongruence/tree/99ff2f4de79a9ebe9fa315fc612185d463c07b37) · [Original independent review](audit/original-proof-audit.md) · [Exact port diff](audit/PORT.diff)
 
-Govind Ramanan (Govindest) directed the research and maintains the release. OpenAI Codex coordinated the derivation, literature and domain review, modular proof, and integration. A separate Codex subagent reproduced and challenged the full proof. Anthropic Claude Opus contributed the factorial-block proof and review for PR #55834, on which the generalized development builds. The verification record distinguishes model-assisted review from the Lean kernel checks. [Contribution record](general/STATUS.md)
+## Attribution
+
+Peter Bala posed the full signed family. The congruence follows from Yasuo Morita’s 1975 Taylor expansion, the 1995 quotient expansion of Alain Robert and Maxime Zuber, and the 2026 universal quotient cancellation lemma published by GitHub contributor `rbajaj5`. The contribution here is an elementary finite-ring proof in Lean covering all parameters. The earlier accepted LeftToSolve proof concerns \(m=2,k=1\). [Priority and reductions](NOVELTY_AUDIT.md) · [Accepted specialization](https://github.com/lefttosolve2/open-math-agents/pull/55834)
+
+Govind Ramanan directed the research and maintains the release. OpenAI Codex and its subagents developed and checked the mathematical proof, conducted the literature and domain audits, built and reviewed the Lean proof, and ported the project. Anthropic Claude Opus formalized factorial blocks and reviewed the earlier specialization. [Structured provenance and AI disclosure](formalization.yaml)

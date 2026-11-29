@@ -1,0 +1,18 @@
+--- original/BalaSupercongruence.lean
++++ Solution.lean
+@@ -1 +1,5 @@
+-import Mathlib
++module
++
++public import Mathlib
++
++public section
+@@ -480 +484 @@
+-def scaledChoose (a : ℤ) (b n : ℕ) : ℤ :=
++@[expose] def scaledChoose (a : ℤ) (b n : ℕ) : ℤ :=
+@@ -498 +502 @@
+-def bala (m : ℤ) (k n : ℕ) : ℤ :=
++@[expose] def bala (m : ℤ) (k n : ℕ) : ℤ :=
+@@ -503 +507 @@
+-def cubic (a : ℤ) (b : ℕ) : ℤ :=
++@[expose] def cubic (a : ℤ) (b : ℕ) : ℤ :=

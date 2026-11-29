@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+public section
 
 /-!
 # Bala's generalized prime-power supercongruence
@@ -477,7 +481,7 @@ end Bala
 namespace BalaGeneral
 
 /-- The binomial coefficient with upper index in ℤ and lower index in ℕ. -/
-def scaledChoose (a : ℤ) (b n : ℕ) : ℤ :=
+@[expose] def scaledChoose (a : ℤ) (b n : ℕ) : ℤ :=
   Ring.choose (a * (n : ℤ)) (b * n)
 
 @[simp]
@@ -495,12 +499,12 @@ theorem lower_of_adjacent (p : ℕ) (adjacent : ∀ (a : ℤ) (b r : ℕ),
   | succ r ih => exact (adjacent a b r).trans ih
 
 /-- Peter Bala's generalized supercongruence family. -/
-def bala (m : ℤ) (k n : ℕ) : ℤ :=
+@[expose] def bala (m : ℤ) (k n : ℕ) : ℤ :=
   scaledChoose (m + 2) (k + 1) n -
     Ring.choose m k * scaledChoose (m + 2) 1 n
 
 /-- The parameter-dependent coefficient of the first nonzero quotient term. -/
-def cubic (a : ℤ) (b : ℕ) : ℤ :=
+@[expose] def cubic (a : ℤ) (b : ℕ) : ℤ :=
   a * (b : ℤ) * (a - (b : ℤ))
 
 private lemma choose_succ_mul (a : ℤ) (k : ℕ) :

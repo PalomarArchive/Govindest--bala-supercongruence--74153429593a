@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Bala's generalized binomial supercongruence"
+  description: >-
+    Lean verifies Peter Bala's full OEIS A357508 prime-power conjecture over
+    signed upper indices, including p = 5 and r = 2. A uniform cubic correction
+    for adjacent prime-power scales gives the congruence modulo p^(3r+3) by
+    cancellation between the two binomial terms. The proof uses finite rings,
+    unit blocks and an exact signed binomial identity. The congruence also follows
+    from published p-adic expansions and a prior quotient-cancellation lemma.
+  authors:
+    - "Govind Ramanan"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Govind Ramanan"
+classification:
+  arxiv: ["math.NT", "math.LO"]
+  msc2020: ["11B65", "11A07", "03B35"]
+sources:
+  - title: "OEIS A357508"
+    contributors:
+      - name: "Peter Bala"
+        role: "Problem proposer"
+    id: "https://oeis.org/A357508"
+    type: "other"
+    relationship: "formalizes"
+    note: "The prime-power conjecture in the comments, for integral m and positive k."
+  - title: "A p-adic analogue of the Γ-function"
+    authors: ["Yasuo Morita"]
+    id: "https://repository.dl.itc.u-tokyo.ac.jp/records/39763"
+    type: "paper"
+    relationship: "independently-proves"
+    note: "The 1975 Taylor expansion on p. 261 implies the congruence after unit-sum estimates and algebraic cancellation. The formal proof uses finite rings."
+  - title: "The Kazandzidis supercongruences. A simple proof and an application"
+    authors: ["Alain Robert", "Maxime Zuber"]
+    id: "https://www.numdam.org/item/RSMUP_1995__94__235_0/"
+    type: "paper"
+    relationship: "independently-proves"
+    note: "The binomial quotient expansion in pp. 235–238 of the 1995 article implies the uniform cubic correction and then Bala's family."
+  - title: "Binomial-quotient cancellation and three Bala families"
+    authors: ["rbajaj5"]
+    id: "https://github.com/rbajaj5/a183068-supercongruence/blob/bed021c42fcc6daa3e936d413575679bb23c5b4b/related-results/BinomialQuotientCancellation.md"
+    type: "other"
+    relationship: "independently-proves"
+    note: "Lemma 4 and equation (13) (public revision July 30, 2026) imply the entire signed family by elementary reductions."
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/55834"
+    relationship: "builds-on"
+    note: "The accepted LeftToSolve proof of the m = 2, k = 1 specialization contributed factorial block identities, pairing and assembly methods."
+  - id: "https://github.com/Govindest/bala-supercongruence/tree/99ff2f4de79a9ebe9fa315fc612185d463c07b37"
+    relationship: "adapts"
+    note: "The Lean 4.33.1 original release contains the same mathematical development, the reproducibility record and priority research."
+status:
+  scope: >-
+    The full conjecture for m in the integers, k positive, and every prime p >= 5
+    at r >= 2. The proof also establishes the uniform correction for any signed
+    upper and any natural lower index and identifies the original specialization.
+    The reductions from historical p-adic results are supplied as mathematical prose.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex", "Anthropic Claude Opus"]
+      framework: "Codex multi-agent collaboration and Orca"
+      tool_setup: "Lean, Mathlib, exact Python checks and local source review."
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "local machine for Lean and deterministic computations"
+  spend_usd: "subscription-based"
+  notes: >-
+    Govind Ramanan directed the research and maintains the release. Codex and
+    its subagents developed and integrated the full formal proof, conducted the
+    literature and domain audits, performed an independent rebuild and ported
+    the project to Lean 4.36.0. Claude Opus formalized factorial blocks and
+    reviewed the accepted LeftToSolve specialization used by this development.
+fidelity:
+  divergences: >-
+    The compared assertion is precisely the prime-power statement in OEIS A357508.
+    The formal proof uses a finite-ring correction in place of proving the
+    analytical statements in the historical sources. Mathlib's Ring.choose
+    supplies the integral falling-product convention.
+review:
+  status: "Model-assisted adversarial review and independent Lean 4.33.1 rebuild of the original development"
+  reviewers:
+    - "Independent Codex subagent"
+  notes: >-
+    The original audit compared the exact OEIS quantifiers and sequence with an
+    independently transcribed Lean statement, verified the proof and inspected
+    the allowed axiom set. No human peer review or Palomar review is claimed.
+alignment:
+  namespace: "BalaGeneral"
+  statements:
+    - source: "OEIS A357508 prime-power conjecture"
+      lean: "BalaGeneral.bala_conjecture"
+      module: "Solution"
+      status: "proved"
+      note: "The exact full signed family with k > 0."
+    - source: "Robert–Zuber quotient expansion and Bajaj's Lemma 4"
+      lean: "BalaGeneral.scaled_choose_expansion"
+      module: "Solution"
+      status: "proved"
+      note: "The uniform finite-ring correction, valid also for negative and vanishing binomial indices."
+    - source: "LeftToSolve A357508 statement, PR #55834"
+      lean: "BalaGeneral.special_a357508"
+      module: "Solution"
+      status: "proved"
+      note: "Identifies the original sequence at m = 2 and k = 1. The congruence then follows from BalaGeneral.bala_conjecture."
+acknowledgements: "Peter Bala, the historical authors cited above, Mathlib and Lean contributors, the LeftToSolve project, and the AI tools credited under automation."

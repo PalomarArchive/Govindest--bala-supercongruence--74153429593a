@@ -1,0 +1,25 @@
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [2976/2978] Replayed Challenge
+warning: Challenge.lean:38:8: declaration uses `sorry`
+warning: Challenge.lean:49:8: declaration uses `sorry`
+warning: Challenge.lean:55:8: declaration uses `sorry`
+Build completed successfully (2978 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, BalaGeneral.bala_conjecture, BalaGeneral.scaled_choose_expansion, BalaGeneral.special_a357508, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+ℹ [18250/18252] Replayed Solution
+info: Solution.lean:1034:0: 'BalaGeneral.scaled_choose_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1035:0: 'BalaGeneral.bala_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1036:0: 'BalaGeneral.special_a357508' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18252 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, BalaGeneral.bala_conjecture, BalaGeneral.scaled_choose_expansion, BalaGeneral.special_a357508, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 11393 declarations (--verified)
+con-ron kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
