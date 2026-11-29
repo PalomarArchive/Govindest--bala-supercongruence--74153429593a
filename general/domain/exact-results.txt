@@ -1,0 +1,9 @@
+p=5, r=2: {'signed upper': 72, 'sharp': 12, 'zero adjacent difference': 114, 'nonnegative upper': 180}, boundary blocks verified
+p=5, r=3: {'signed upper': 72, 'sharp': 12, 'zero adjacent difference': 114, 'nonnegative upper': 180}, boundary blocks verified
+p=7, r=2: {'signed upper': 72, 'sharp': 30, 'zero adjacent difference': 114, 'nonnegative upper': 180}, boundary blocks verified
+p=7, r=3: {'signed upper': 72, 'sharp': 30, 'zero adjacent difference': 114, 'nonnegative upper': 180}, boundary blocks verified
+p=11, r=2: {'signed upper': 72, 'sharp': 61, 'zero adjacent difference': 114, 'nonnegative upper': 180}, boundary blocks verified
+p=13, r=2: {'signed upper': 72, 'sharp': 84, 'zero adjacent difference': 114, 'nonnegative upper': 180}, boundary blocks verified
+p=5, r=4: {'signed upper': 72, 'sharp': 12, 'zero adjacent difference': 114, 'nonnegative upper': 180}, boundary blocks verified
+Out-of-domain p=3, r=2: remainder 13122 modulo p^(3r+3)
+Out-of-domain p=5, r=1: remainder 13125 modulo p^(3r+3)
